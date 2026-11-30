@@ -1,5 +1,5 @@
 // Ganti satu URL ini untuk mengarahkan semua tombol ke toko Lynk.id Anda.
-export const LYNK_URL = "https://lynk.id/Page Craft";
+export const LYNK_URL = "https://lynk.id/page_craft";
 
 export const BRAND = {
   name: "PageCraft",
