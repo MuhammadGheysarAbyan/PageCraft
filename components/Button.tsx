@@ -1,7 +1,13 @@
 import { ArrowUpRight } from "lucide-react";
-import { LYNK_URL } from "@/lib/config";
+import { DEFAULT_ORDER_WA_URL } from "@/lib/config";
 
-type Props = { children: React.ReactNode; variant?: "primary" | "ghost" | "light"; size?: "md" | "lg"; className?: string };
+type Props = {
+  children: React.ReactNode;
+  href?: string;
+  variant?: "primary" | "ghost" | "light";
+  size?: "md" | "lg";
+  className?: string;
+};
 
 const styles = {
   primary: "bg-brand text-white hover:bg-brand-dark shadow-soft",
@@ -9,13 +15,20 @@ const styles = {
   light: "bg-white text-ink hover:bg-brand-soft",
 };
 
-/** Semua tombol beli/katalog memakai komponen ini -> otomatis menuju LYNK_URL. */
-export default function Button({ children, variant = "primary", size = "md", className = "" }: Props) {
+/** Tombol utama PageCraft: default mengarah ke WhatsApp Admin PageCraft, atau ke href kustom. */
+export default function Button({
+  children,
+  href = DEFAULT_ORDER_WA_URL,
+  variant = "primary",
+  size = "md",
+  className = "",
+}: Props) {
+  const isExternal = href.startsWith("http");
+
   return (
     <a
-      href={LYNK_URL}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={href}
+      {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={`group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200 hover:-translate-y-0.5 ${
         size === "lg" ? "px-7 py-3.5 text-base" : "px-5 py-2.5 text-sm"
       } ${styles[variant]} ${className}`}

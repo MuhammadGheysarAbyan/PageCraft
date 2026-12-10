@@ -7,13 +7,13 @@ const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-disp
 const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
-  title: `${BRAND.name} | Ready-to-Use Website Templates`,
+  title: `${BRAND.name} | ${BRAND.tagline}`,
   description: BRAND.description,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="id" className={`${display.variable} ${body.variable}`}>
       <body>{children}</body>
     </html>
   );
