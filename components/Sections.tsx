@@ -49,7 +49,7 @@ export function Categories() {
       <div className={wrap}>
         <Heading
           center
-          title="Dikelompokkan Sesuai Kategori UMKM"
+          title="Satu Solusi untuk Berbagai Jenis Bisnis"
           text="Temukan struktur landing page yang paling pas dengan jenis usaha Anda: F&B, Fashion, atau Jasa."
         />
         <div className="mt-14 grid gap-5 sm:grid-cols-3">
@@ -199,7 +199,8 @@ export function CustomConsultation() {
                 id="consult-name"
                 type="text"
                 value={businessName}
-                onChange={(e) => setBusinessName(e.target.value)}
+                onChange={(e) =>
+                  setBusinessName(e.target.value)}
                 placeholder="Contoh: Kopi Senja / Butik Nusa"
                 className="mt-1.5 w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15"
               />

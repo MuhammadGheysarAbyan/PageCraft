@@ -5,7 +5,7 @@ import { TEMPLATES } from "@/lib/data";
 import { TEMPLATE_PRICE } from "@/lib/config";
 
 export default function Hero() {
-  const [a, b, c] = [TEMPLATES[3], TEMPLATES[0], TEMPLATES[6]];
+  const [a, b, c] = [TEMPLATES[3], TEMPLATES[1], TEMPLATES[6]];
   return (
     <section id="home" className="relative overflow-hidden bg-mist pt-32 sm:pt-36">
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pb-28">
@@ -21,14 +21,14 @@ export default function Hero() {
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Button href="#templates" size="lg">
-              Lihat Template
+              Jelajahi Template
             </Button>
             <Button variant="ghost" size="lg">
-              Pesan via WhatsApp
+              Konsultasi Sekarang
             </Button>
           </div>
           <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/60">
-            {["Harga flat Rp 70.000", "Live Preview layar ponsel", "Bisa konsultasi & kustomisasi"].map((t) => (
+            {["Harga flat Rp 70.000", "	Coba Preview Sebelum Membeli", "Desain Bisa Disesuaikan"].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <Check className="h-4 w-4 text-brand" />
                 {t}
