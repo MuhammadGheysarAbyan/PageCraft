@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Smartphone, MessageCircle, ChevronLeft, ChevronRight } from "lucide-react";
 import TemplatePreview from "./TemplatePreview";
 import MobilePreviewModal from "./MobilePreviewModal";
-import { GlassCard } from "@/components/liquid-glass/glass-card";
 import {
   TEMPLATES,
   UMKM_CATEGORIES,
@@ -64,20 +63,15 @@ export default function TemplateCatalog() {
   const handleNext = () => setPage((p) => (p + 1) % totalPages);
 
   return (
-    <section id="templates" className="relative overflow-hidden py-24 sm:py-32">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 mx-auto h-[420px] max-w-5xl -translate-y-1/2 rounded-full bg-gradient-to-r from-brand/15 via-sky-300/20 to-indigo-400/15 blur-3xl"
-      />
+    <section id="templates" className="py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-xl">
             <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Katalog Template UMKM
+              Temukan Desain yang Cocok untuk Bisnismu
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-ink/60">
-              Pilih kategori usaha Anda, coba tampilan langsung di layar ponsel, lalu pesan praktis lewat WhatsApp Admin.
-            </p>
+              Dari bisnis kuliner hingga fashion dan jasa, temukan landing page yang dirancang sesuai karakter dan kebutuhan usahamu.            </p>
           </div>
 
           {/* 3 Tombol Kategori Template (menggantikan tombol Browse all templates) */}
@@ -91,8 +85,8 @@ export default function TemplateCatalog() {
                   onClick={() => handleToggleCategory(id)}
                   aria-pressed={active}
                   className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 ${active
-                      ? "bg-brand text-white shadow-soft"
-                      : "bg-white text-ink ring-1 ring-ink/15 hover:bg-brand-soft hover:text-brand hover:ring-brand/30"
+                    ? "bg-brand text-white shadow-soft"
+                    : "bg-white text-ink ring-1 ring-ink/15 hover:bg-brand-soft hover:text-brand hover:ring-brand/30"
                     }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -152,13 +146,11 @@ export default function TemplateCatalog() {
               );
 
               return (
-                <GlassCard
+                <article
                   key={t.id}
-                  tint={0.78}
-                  blur={4}
-                  className="group flex flex-col rounded-3xl p-3 ring-1 ring-ink/5 transition duration-300 hover:-translate-y-1"
+                  className="group flex flex-col rounded-3xl bg-white p-3 shadow-soft ring-1 ring-ink/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift"
                 >
-                  <div className="relative overflow-hidden rounded-2xl bg-mist/80 p-5">
+                  <div className="relative overflow-hidden rounded-2xl bg-mist p-5">
                     <span className="absolute left-3 top-3 z-10 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-ink shadow-sm ring-1 ring-ink/5">
                       {t.category}
                     </span>
@@ -186,7 +178,7 @@ export default function TemplateCatalog() {
                       <button
                         type="button"
                         onClick={() => setPreviewTemplate(t)}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-mist/90 px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-brand-soft hover:text-brand"
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-mist px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-brand-soft hover:text-brand"
                       >
                         <Smartphone className="h-4 w-4" />
                         Live Preview
@@ -198,11 +190,11 @@ export default function TemplateCatalog() {
                         className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-soft transition hover:bg-brand-dark"
                       >
                         <MessageCircle className="h-4 w-4" />
-                        Pesan WA
+                        Pesan Template
                       </a>
                     </div>
                   </div>
-                </GlassCard>
+                </article>
               );
             })}
           </div>
